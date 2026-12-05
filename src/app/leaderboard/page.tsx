@@ -22,12 +22,17 @@ export default function LeaderboardPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
-      {/* Header */}
+    <div
+      className="mx-auto max-w-2xl px-4 py-8"
+      style={{
+        paddingTop: "max(2rem, env(safe-area-inset-top))",
+        paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
+      }}
+    >
       <div className="mb-8 flex items-center gap-4">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm text-white/70 transition hover:text-gold"
+          className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 py-1 text-sm text-white/70 transition hover:text-gold"
         >
           <span className="text-lg transition group-hover:-translate-x-0.5">←</span>
           <span>Lobby</span>
@@ -36,11 +41,10 @@ export default function LeaderboardPage() {
           <h1 className="gold-text font-display text-3xl font-black tracking-tight">
             Leaderboard
           </h1>
-          <p className="text-sm text-white/40">Ranked by current balance</p>
+          <p className="text-sm text-white/45">Ranked by current balance</p>
         </div>
       </div>
 
-      {/* Table */}
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-panel/80">
         {loading ? (
           <div className="space-y-px p-1">
@@ -52,11 +56,11 @@ export default function LeaderboardPage() {
             ))}
           </div>
         ) : entries.length === 0 ? (
-          <p className="py-16 text-center text-white/40">No players yet.</p>
+          <p className="py-16 text-center text-white/45">No players yet.</p>
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/10 text-[10px] uppercase tracking-widest text-white/30">
+              <tr className="border-b border-white/10 text-[10px] uppercase tracking-widest text-white/35">
                 <th className="px-5 py-3 text-left">Rank</th>
                 <th className="px-5 py-3 text-left">Player</th>
                 <th className="px-5 py-3 text-right">Balance</th>
@@ -76,7 +80,7 @@ export default function LeaderboardPage() {
                     <td className="px-5 py-4 text-lg">
                       {entry.rank <= 3
                         ? MEDALS[entry.rank - 1]
-                        : <span className="text-sm text-white/40">#{entry.rank}</span>}
+                        : <span className="text-sm text-white/45">#{entry.rank}</span>}
                     </td>
                     <td className="px-5 py-4">
                       <span

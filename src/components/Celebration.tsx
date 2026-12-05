@@ -1,19 +1,14 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { randFloat, randInt, pick } from "@/lib/rng";
 
 type Tier = "win" | "big" | "jackpot";
 
 interface CelebrationProps {
-  /** When true, fire a burst. Re-fires whenever `seed` changes. */
   show: boolean;
-  /** Bumps to re-trigger the burst for repeat wins (e.g. payout value). */
   seed?: number | string;
-  /** Intensity. jackpot > big > win. */
   tier?: Tier;
-  /** Confetti/coin colors; defaults to a gold/neon mix. */
   colors?: string[];
 }
 
@@ -31,15 +26,6 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/**
- * A full-surface win celebration: confetti ribbons fluttering down plus a coin
- * fountain bursting up from the base. Drop it as an absolutely-positioned
- * overlay inside a `relative` felt/cabinet container:
- *
- *   <Celebration show={won} seed={payout} tier="jackpot" />
- *
- * Self-clearing, pointer-events:none, and silent under reduced-motion.
- */
 export function Celebration({
   show,
   seed = 0,
@@ -54,9 +40,9 @@ export function Celebration({
   }, [show, seed]);
 
   const counts = {
-    win: { confetti: 26, coins: 10 },
-    big: { confetti: 48, coins: 18 },
-    jackpot: { confetti: 80, coins: 30 },
+    win: { confetti: 24, coins: 8 },
+    big: { confetti: 42, coins: 14 },
+    jackpot: { confetti: 64, coins: 22 },
   }[tier];
 
   const confetti = useMemo(
@@ -93,65 +79,52 @@ export function Celebration({
     [burstKey],
   );
 
-  if (reduced) return null;
+  if (reduced || !show) return null;
 
   return (
     <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden>
-      <AnimatePresence>
-        {show && (
-          <motion.div
-            key={burstKey}
-            className="absolute inset-0"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+      <div key={burstKey} className="absolute inset-0">
+        {confetti.map((c) => (
+          <span
+            key={`c${c.id}`}
+            className="absolute top-0"
+            style={
+              {
+                left: `${c.x}%`,
+                width: c.w,
+                height: c.h,
+                background: c.color,
+                borderRadius: c.round ? "50%" : 2,
+                boxShadow: `0 0 6px ${c.color}aa`,
+                "--drift": `${c.drift}px`,
+                "--rot": `${c.rot}deg`,
+                animation: `confettiFall ${c.dur}s ease-in ${c.delay}s forwards`,
+                opacity: 0,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+        {coins.map((c) => (
+          <span
+            key={`coin${c.id}`}
+            className="absolute"
+            style={
+              {
+                left: `${c.x}%`,
+                bottom: "6%",
+                fontSize: c.size,
+                "--dx": `${c.dx}px`,
+                "--rise": `${-c.rise}px`,
+                "--rot": `${c.rot}deg`,
+                animation: `coinBurst ${c.dur}s ease-out ${c.delay}s forwards`,
+                opacity: 0,
+              } as React.CSSProperties
+            }
           >
-            {/* Confetti ribbons fluttering down from the top. */}
-            {confetti.map((c) => (
-              <motion.span
-                key={`c${c.id}`}
-                className="absolute top-0"
-                style={{
-                  left: `${c.x}%`,
-                  width: c.w,
-                  height: c.h,
-                  background: c.color,
-                  borderRadius: c.round ? "50%" : 2,
-                  boxShadow: `0 0 6px ${c.color}aa`,
-                }}
-                initial={{ y: "-12%", x: 0, rotate: 0, opacity: 0 }}
-                animate={{
-                  y: "112%",
-                  x: c.drift,
-                  rotate: c.rot,
-                  opacity: [0, 1, 1, 0.9, 0],
-                }}
-                transition={{ duration: c.dur, delay: c.delay, ease: "easeIn" }}
-              />
-            ))}
-
-            {/* Coin fountain bursting up from the base. */}
-            {coins.map((c) => (
-              <motion.span
-                key={`coin${c.id}`}
-                className="absolute"
-                style={{ left: `${c.x}%`, bottom: "6%", fontSize: c.size }}
-                initial={{ y: 0, x: 0, opacity: 0, scale: 0.4, rotate: 0 }}
-                animate={{
-                  y: [-c.rise, -c.rise * 0.6, 40],
-                  x: c.dx,
-                  opacity: [0, 1, 1, 0],
-                  scale: [0.4, 1, 1, 0.7],
-                  rotate: c.rot,
-                }}
-                transition={{ duration: c.dur, delay: c.delay, ease: "easeOut" }}
-              >
-                {"\u{1FA99}"}
-              </motion.span>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {"\u{1FA99}"}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

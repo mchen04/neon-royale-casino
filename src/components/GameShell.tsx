@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { useWallet } from "@/lib/wallet";
 import { formatChips } from "@/lib/format";
 import { isMuted, toggleMuted, sfx } from "@/lib/sound";
@@ -12,17 +11,11 @@ interface GameShellProps {
   title: string;
   subtitle?: string;
   accent?: string;
-  /** House edge (%) for this game, shown as a transparency chip in the header. */
   houseEdge?: number;
-  /** Optional qualifier for the edge (e.g. "Pass line", "European"). */
   edgeNote?: string;
   children: React.ReactNode;
 }
 
-/**
- * Standard chrome for every game: lobby link, title, live balance, mute,
- * top-up rescue, and a felt play surface. Game components render as children.
- */
 export function GameShell({
   title,
   subtitle,
@@ -34,17 +27,19 @@ export function GameShell({
   const wallet = useWallet();
   const [muted, setMuted] = useState(false);
 
-  // sync mute state on mount (client only)
   React.useEffect(() => setMuted(isMuted()), []);
 
   return (
     <div className="min-h-screen w-full">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 [@media(max-height:600px)]:py-1.5">
+      <header
+        className="sticky top-0 z-30 border-b border-white/10 bg-ink/80 backdrop-blur-xl"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5 [@media(max-height:600px)]:py-1.5">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm text-white/70 transition hover:text-gold"
+            aria-label="Back to lobby"
+            className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg px-2 py-1 text-sm text-white/70 transition hover:text-gold sm:justify-start"
           >
             <span className="text-lg transition group-hover:-translate-x-0.5">←</span>
             <span className="hidden sm:inline">Lobby</span>
@@ -52,13 +47,13 @@ export function GameShell({
 
           <div className="min-w-0 text-center">
             <h1
-              className="truncate font-display text-lg font-bold sm:text-xl"
+              className="truncate font-display text-base font-bold sm:text-xl"
               style={{ color: accent, textShadow: `0 0 18px ${accent}55` }}
             >
               {title}
             </h1>
             {subtitle && (
-              <p className="truncate text-[11px] text-white/45">{subtitle}</p>
+              <p className="hidden truncate text-[11px] text-white/45 sm:block">{subtitle}</p>
             )}
             {houseEdge !== undefined && (
               <p className="truncate text-[10px] text-white/40">
@@ -76,7 +71,7 @@ export function GameShell({
                 setMuted(toggleMuted());
                 sfx.click();
               }}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-base transition hover:bg-white/10"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-base transition hover:bg-white/10"
               aria-label={muted ? "Unmute" : "Mute"}
               title={muted ? "Unmute" : "Mute"}
             >
@@ -87,18 +82,12 @@ export function GameShell({
               <div className="text-[9px] uppercase tracking-widest text-white/40">
                 Balance
               </div>
-              <AnimatePresence mode="popLayout">
-                <motion.div
-                  key={wallet.balance}
-                  initial={{ y: -8, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 8, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="gold-text text-sm font-bold tabular-nums"
-                >
-                  {formatChips(wallet.balance)}
-                </motion.div>
-              </AnimatePresence>
+              <div
+                key={wallet.balance}
+                className="gold-text text-sm font-bold tabular-nums"
+              >
+                {formatChips(wallet.balance)}
+              </div>
             </div>
 
             {wallet.ready && wallet.balance < 100 && !wallet.betting && (
@@ -107,7 +96,7 @@ export function GameShell({
                   void wallet.rescue();
                   sfx.chip();
                 }}
-                className="rounded-lg bg-gradient-to-b from-gold-light to-gold-dark px-3 py-1.5 text-xs font-bold text-ink shadow-gold"
+                className="min-h-[44px] rounded-lg bg-gradient-to-b from-gold-light to-gold-dark px-3 py-1.5 text-xs font-bold text-ink shadow-gold"
               >
                 +5,000
               </button>
@@ -116,9 +105,10 @@ export function GameShell({
         </div>
       </header>
 
-      {/* Play surface — auto-scaled to fit the viewport so every game lives on
-          one screen (no scroll) across desktop, laptop, phone & landscape. */}
-      <main className="mx-auto max-w-7xl px-3 py-3 sm:px-5 sm:py-4 [@media(max-height:600px)]:py-1.5">
+      <main
+        className="mx-auto max-w-7xl px-3 py-3 sm:px-5 sm:py-4 [@media(max-height:600px)]:py-1.5"
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      >
         <FitToViewport>{children}</FitToViewport>
       </main>
     </div>

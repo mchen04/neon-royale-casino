@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import { WalletProvider } from "@/lib/wallet";
-import { MotionProvider } from "@/components/MotionProvider";
 
 const display = Cinzel({
   subsets: ["latin"],
@@ -20,14 +19,20 @@ const body = Inter({
 export const metadata: Metadata = {
   title: "Neon Royale — The Casino",
   description:
-    "Neon Royale: 30+ playable casino games — blackjack, roulette, slots, poker, crash, plinko and more. SOTA animations, pure play money.",
+    "34 playable casino games — blackjack, roulette, slots, poker, crash, plinko and more. Pure play money.",
   keywords: ["casino", "blackjack", "roulette", "slots", "poker", "games"],
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Neon Royale",
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#04060a",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -38,9 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
-        <MotionProvider>
-          <WalletProvider>{children}</WalletProvider>
-        </MotionProvider>
+        <WalletProvider>{children}</WalletProvider>
       </body>
     </html>
   );
