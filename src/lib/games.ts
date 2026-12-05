@@ -1,5 +1,3 @@
-import type { ComponentType } from "react";
-
 export type GameCategory =
   | "Cards"
   | "Table"
@@ -21,8 +19,6 @@ export interface GameMeta {
   emoji: string;
   players: "single" | "multi";
   tags?: string[];
-  /** Dynamic import of the game module; default export is the component. */
-  load: () => Promise<{ default: ComponentType }>;
 }
 
 export const CATEGORY_ORDER: GameCategory[] = [
@@ -47,7 +43,6 @@ export const GAMES: GameMeta[] = [
     emoji: "🃏",
     players: "single",
     tags: ["classic", "21"],
-    load: () => import("@/games/blackjack"),
   },
   {
     slug: "spanish-21",
@@ -57,7 +52,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e0b341",
     emoji: "🇪🇸",
     players: "single",
-    load: () => import("@/games/spanish-21"),
   },
   {
     slug: "baccarat",
@@ -68,7 +62,6 @@ export const GAMES: GameMeta[] = [
     emoji: "🎴",
     players: "single",
     tags: ["classic"],
-    load: () => import("@/games/baccarat"),
   },
   {
     slug: "video-poker",
@@ -78,7 +71,6 @@ export const GAMES: GameMeta[] = [
     accent: "#22e1ff",
     emoji: "🎰",
     players: "single",
-    load: () => import("@/games/video-poker"),
   },
   {
     slug: "texas-holdem",
@@ -89,7 +81,6 @@ export const GAMES: GameMeta[] = [
     emoji: "♠️",
     players: "multi",
     tags: ["poker", "bots"],
-    load: () => import("@/games/texas-holdem"),
   },
   {
     slug: "ultimate-texas",
@@ -99,7 +90,6 @@ export const GAMES: GameMeta[] = [
     accent: "#27ae60",
     emoji: "🤠",
     players: "single",
-    load: () => import("@/games/ultimate-texas"),
   },
   {
     slug: "three-card-poker",
@@ -109,7 +99,6 @@ export const GAMES: GameMeta[] = [
     accent: "#9b59b6",
     emoji: "3️⃣",
     players: "single",
-    load: () => import("@/games/three-card-poker"),
   },
   {
     slug: "caribbean-stud",
@@ -119,7 +108,6 @@ export const GAMES: GameMeta[] = [
     accent: "#1abc9c",
     emoji: "🏝️",
     players: "single",
-    load: () => import("@/games/caribbean-stud"),
   },
   {
     slug: "let-it-ride",
@@ -129,7 +117,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e67e22",
     emoji: "🎢",
     players: "single",
-    load: () => import("@/games/let-it-ride"),
   },
   {
     slug: "pai-gow-poker",
@@ -139,7 +126,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e74c3c",
     emoji: "🀄",
     players: "single",
-    load: () => import("@/games/pai-gow-poker"),
   },
   {
     slug: "casino-war",
@@ -149,7 +135,6 @@ export const GAMES: GameMeta[] = [
     accent: "#c0392b",
     emoji: "⚔️",
     players: "single",
-    load: () => import("@/games/casino-war"),
   },
   {
     slug: "red-dog",
@@ -159,7 +144,6 @@ export const GAMES: GameMeta[] = [
     accent: "#d35400",
     emoji: "🐕",
     players: "single",
-    load: () => import("@/games/red-dog"),
   },
   {
     slug: "dragon-tiger",
@@ -169,7 +153,6 @@ export const GAMES: GameMeta[] = [
     accent: "#f39c12",
     emoji: "🐉",
     players: "single",
-    load: () => import("@/games/dragon-tiger"),
   },
   {
     slug: "andar-bahar",
@@ -179,7 +162,6 @@ export const GAMES: GameMeta[] = [
     accent: "#16a085",
     emoji: "🪔",
     players: "single",
-    load: () => import("@/games/andar-bahar"),
   },
   {
     slug: "teen-patti",
@@ -189,7 +171,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e84393",
     emoji: "🪷",
     players: "single",
-    load: () => import("@/games/teen-patti"),
   },
   {
     slug: "hi-lo",
@@ -199,7 +180,6 @@ export const GAMES: GameMeta[] = [
     accent: "#00cec9",
     emoji: "🔼",
     players: "single",
-    load: () => import("@/games/hi-lo"),
   },
 
   // ---------------- Table ----------------
@@ -212,7 +192,6 @@ export const GAMES: GameMeta[] = [
     emoji: "🎡",
     players: "single",
     tags: ["classic"],
-    load: () => import("@/games/roulette"),
   },
   {
     slug: "craps",
@@ -222,7 +201,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e67e22",
     emoji: "🎲",
     players: "single",
-    load: () => import("@/games/craps"),
   },
   {
     slug: "sic-bo",
@@ -232,7 +210,6 @@ export const GAMES: GameMeta[] = [
     accent: "#fd79a8",
     emoji: "🎲",
     players: "single",
-    load: () => import("@/games/sic-bo"),
   },
 
   // ---------------- Wheel ----------------
@@ -244,7 +221,6 @@ export const GAMES: GameMeta[] = [
     accent: "#f5d060",
     emoji: "💫",
     players: "single",
-    load: () => import("@/games/money-wheel"),
   },
   {
     slug: "coin-flip",
@@ -254,7 +230,6 @@ export const GAMES: GameMeta[] = [
     accent: "#bdc3c7",
     emoji: "🪙",
     players: "single",
-    load: () => import("@/games/coin-flip"),
   },
 
   // ---------------- Slots ----------------
@@ -267,7 +242,6 @@ export const GAMES: GameMeta[] = [
     emoji: "👑",
     players: "single",
     tags: ["megaways", "flagship", "new"],
-    load: () => import("@/games/tiannas-treasury"),
   },
   {
     slug: "slots-classic",
@@ -277,7 +251,6 @@ export const GAMES: GameMeta[] = [
     accent: "#e74c3c",
     emoji: "7️⃣",
     players: "single",
-    load: () => import("@/games/slots-classic"),
   },
   {
     slug: "slots-fruit",
@@ -287,7 +260,6 @@ export const GAMES: GameMeta[] = [
     accent: "#2ecc71",
     emoji: "🍒",
     players: "single",
-    load: () => import("@/games/slots-fruit"),
   },
   {
     slug: "slots-egypt",
@@ -297,7 +269,6 @@ export const GAMES: GameMeta[] = [
     accent: "#f1c40f",
     emoji: "🔺",
     players: "single",
-    load: () => import("@/games/slots-egypt"),
   },
   {
     slug: "slots-megaways",
@@ -307,7 +278,6 @@ export const GAMES: GameMeta[] = [
     accent: "#a855f7",
     emoji: "🌈",
     players: "single",
-    load: () => import("@/games/slots-megaways"),
   },
 
   // ---------------- Dice / Modern ----------------
@@ -319,7 +289,6 @@ export const GAMES: GameMeta[] = [
     accent: "#22e1ff",
     emoji: "🎯",
     players: "single",
-    load: () => import("@/games/dice"),
   },
   {
     slug: "limbo",
@@ -329,7 +298,6 @@ export const GAMES: GameMeta[] = [
     accent: "#8aff80",
     emoji: "📈",
     players: "single",
-    load: () => import("@/games/limbo"),
   },
   {
     slug: "crash",
@@ -340,7 +308,6 @@ export const GAMES: GameMeta[] = [
     emoji: "🚀",
     players: "single",
     tags: ["crypto-style"],
-    load: () => import("@/games/crash"),
   },
   {
     slug: "plinko",
@@ -350,7 +317,6 @@ export const GAMES: GameMeta[] = [
     accent: "#22e1ff",
     emoji: "🔺",
     players: "single",
-    load: () => import("@/games/plinko"),
   },
   {
     slug: "mines",
@@ -360,7 +326,6 @@ export const GAMES: GameMeta[] = [
     accent: "#8aff80",
     emoji: "💎",
     players: "single",
-    load: () => import("@/games/mines"),
   },
   {
     slug: "keno",
@@ -370,7 +335,6 @@ export const GAMES: GameMeta[] = [
     accent: "#22e1ff",
     emoji: "🔢",
     players: "single",
-    load: () => import("@/games/keno"),
   },
   {
     slug: "scratch",
@@ -380,7 +344,6 @@ export const GAMES: GameMeta[] = [
     accent: "#f5d060",
     emoji: "🎟️",
     players: "single",
-    load: () => import("@/games/scratch"),
   },
   {
     slug: "bingo",
@@ -390,7 +353,6 @@ export const GAMES: GameMeta[] = [
     accent: "#fd79a8",
     emoji: "🎱",
     players: "single",
-    load: () => import("@/games/bingo"),
   },
 ];
 

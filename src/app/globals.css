@@ -11,6 +11,7 @@
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -18,22 +19,73 @@ body {
   padding: 0;
   margin: 0;
   min-height: 100%;
+  background-color: var(--bg-0);
 }
 
 body {
+  position: relative;
+  color: #e9eef5;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(1200px 700px at 50% -10%, rgba(34, 225, 255, 0.08), transparent 60%),
     radial-gradient(900px 600px at 90% 10%, rgba(255, 43, 209, 0.07), transparent 55%),
     radial-gradient(1100px 800px at 10% 100%, rgba(212, 175, 55, 0.08), transparent 60%),
     linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
-  background-attachment: fixed;
-  color: #e9eef5;
-  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
-/* ---------- Reusable casino utilities ---------- */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 112vh, 0) rotate(var(--rot, 360deg));
+    opacity: 0;
+  }
+}
+
+@keyframes coinBurst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(calc(var(--dx, 0px) * 0.6), calc(var(--rise, -200px)), 0) scale(1) rotate(calc(var(--rot, 180deg) * 0.6));
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), 40px, 0) scale(0.7) rotate(var(--rot, 180deg));
+    opacity: 0;
+  }
+}
+
 @layer components {
   .felt {
     background:
@@ -83,7 +135,6 @@ body {
     text-shadow: 0 0 8px rgba(255, 43, 209, 0.8), 0 0 22px rgba(255, 43, 209, 0.5);
   }
 
-  /* Living gold text — the static gold-text plus a slow gradient drift. */
   .gold-text-anim {
     background: linear-gradient(
       100deg,
@@ -100,8 +151,6 @@ body {
     animation: gradientShift 6s ease-in-out infinite;
   }
 
-  /* A glare that sweeps across a surface. Put inside a `position:relative`,
-     `overflow:hidden` parent; it self-animates. */
   .sheen-layer {
     position: absolute;
     inset: 0;
@@ -146,7 +195,6 @@ body {
   }
 }
 
-/* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -159,7 +207,6 @@ body {
   border-radius: 999px;
 }
 
-/* respect reduced motion for ambient loops */
 @media (prefers-reduced-motion: reduce) {
   .animate-shimmer,
   .animate-floaty,
